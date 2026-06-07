@@ -1,0 +1,57 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# ============================================================================
+# PNPM WORKSPACE CATALOG
+# ============================================================================
+# The catalog lets you define dependency versions in ONE place.
+# Any workspace package can reference these via "catalog:" instead of
+# hard-coding a version. This keeps versions consistent across the monorepo
+# and makes bulk updates trivial.
+#
+# Usage in a package.json:
+#   "dependencies": {
+#     "react": "catalog:"
+#   }
+# ============================================================================
+
+catalog:
+  # Framework & runtime
+  next: 16.2.4
+  react: ^19.2.5
+  react-dom: ^19.2.5
+
+  # Styling
+  tailwindcss: ^4.2.3
+  autoprefixer: ^10.5.0
+  postcss: ^8.5.10
+
+  # Dev tooling
+  typescript: ^6.0.3
+  eslint: ^9.39.4
+
+  # Types
+  '@types/node': ^22.15.22
+  '@types/react': ^19.2.14
+  '@types/react-dom': ^19.2.3
+
+# ============================================================================
+# CATALOG OVERRIDES (optional)
+# ============================================================================
+# If a package needs a DIFFERENT version than the shared catalog,
+# you can declare an override here and reference it as "catalog:<name>".
+# ============================================================================
+
+catalogs:
+  # Legacy apps that haven't upgraded to React 19 yet
+  legacy:
+    react: ^18.3.1
+    react-dom: ^18.3.1
+    '@types/react': ^18.3.24
+    '@types/react-dom': ^18.3.6
+
+  # Experimental / canary channel
+  canary:
+    react: ^19.3.0-canary
+    react-dom: ^19.3.0-canary
